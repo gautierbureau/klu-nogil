@@ -1,0 +1,8 @@
+# setup.py imports scripts/build_suitesparse.py at build time, which in turn
+# reads cmake/suitesparse_toplevel.cmake — both must ship in the sdist or an
+# install from source cannot bootstrap SuiteSparse.
+include scripts/build_suitesparse.py
+include cmake/suitesparse_toplevel.cmake
+include src/klu_nogil/_core.pyx
+include README.md
+include LICENSE

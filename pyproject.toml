@@ -1,0 +1,33 @@
+[build-system]
+# cmake is only needed for the SuiteSparse bootstrap (mode 3 in setup.py), but
+# a build backend cannot add requirements conditionally, and the whole point of
+# the bootstrap is that a bare `pip install` works — so it is required here.
+# Harmless when SuiteSparse is already installed; the wheel is small and cached.
+# setuptools>=77 for PEP 639 (`license` as an SPDX expression + `license-files`).
+requires = ["setuptools>=77", "Cython>=3.0", "numpy>=1.24", "cmake>=3.20"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klu-nogil"
+version = "0.1.0"
+description = "GIL-releasing Python bindings for SuiteSparse KLU (refactor + transpose solve)"
+readme = "README.md"
+license = "MPL-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# setuptools is a *test* dependency here: tests/test_build_config.py imports
+# setup.py to exercise the SuiteSparse discovery helpers, and setuptools stopped
+# being bundled with venvs on Python 3.12+.
+dev = ["pytest>=7.0", "setuptools>=77"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
